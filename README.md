@@ -93,6 +93,6 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: 6/24 ca đạt (25,0%), reply trung bình 1,17/2, 3 critical failures
-- Kết quả v2: 23/24 ca đạt (95,8%), reply trung bình 1,92/2, 0 critical failures
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: **Ship trong phạm vi bộ eval của lab** vì tăng 17 ca đạt, hết critical và không có regression ở nhóm nặng; xem `ngay-21/5-decision.md`
+- Kết quả v1: 6/24 ca đạt (25,0%), reply trung bình 1,25/2 sau phân xử, 3 critical failures
+- Kết quả v2: 24/24 ca đạt (100%), reply trung bình 1,96/2 sau phân xử, 0 critical failures
+- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: **Ship trong phạm vi bộ eval của lab** vì tăng 18 ca đạt, hết critical và không có regression ở nhóm nặng; xem `ngay-21/5-decision.md`

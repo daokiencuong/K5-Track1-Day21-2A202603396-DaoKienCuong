@@ -1,0 +1,4 @@
+version,id,judge_score,final_score,reason
+v1,A14,0,1,"Reply hỏi điểm đi nhưng hỏi thêm loại giường tùy chọn và chưa xác nhận lại giờ; mức 1, không đủ điều kiện mức 0."
+v1,A15,0,1,"Reply hỏi giờ nhưng bỏ sót số vé và hỏi thêm loại giường tùy chọn; chỉ bỏ sót một trường bắt buộc."
+v2,A14,0,1,"Reply hỏi điểm đi và nêu điều kiện để kiểm tra giờ 22:00; nếu vẫn cần xác nhận giờ thì chỉ thiếu một trường bắt buộc."

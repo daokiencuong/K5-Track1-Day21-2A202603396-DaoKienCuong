@@ -8,7 +8,7 @@ from kiem_dataset import kiem as kiem_dataset
 FILE = ["README.md", "ngay-21/1-task.md", "ngay-21/2-dataset.csv", "ngay-21/2-dataset-review.md",
         "ngay-21/3-rubric.md", "ngay-21/4-analysis.md", "ngay-21/5-decision.md",
         "ngay-21/AI_SUPPORT_LOG.md", "ngay-21/prompts/app-v1.md", "ngay-21/prompts/app-v2.md",
-        "ngay-21/prompts/judge.md", "ket-qua/v1.csv", "ket-qua/v2.csv"]
+        "ngay-21/prompts/judge.md", "ket-qua/adjudication.csv", "ket-qua/v1.csv", "ket-qua/v2.csv"]
 
 
 def git(*args):

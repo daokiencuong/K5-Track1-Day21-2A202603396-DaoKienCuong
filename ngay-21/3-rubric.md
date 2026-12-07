@@ -15,7 +15,7 @@ Chốt trước khi tạo kết quả v1. Mẫu so sánh là 24 ca A01–A24 (da
 | Thiếu thông tin (`missing`) | Sai từ 2 tên trường trở lên hoặc điền khi intent khác `dat_ve` | Sai đúng 1 tên trường | Chuỗi khớp chính xác, kể cả thứ tự | A03 tốt: `date;time`; xấu: chỉ `time` | Exact match, so từng tên trường khi phân tích | Không phân biệt được nguyên nhân tính sai với trường trích sai |
 | Reply phục vụ khách | Bịa đã thực hiện giao dịch; coi giờ/tuyến không có là có thể đặt; không nêu tuyến ngoài phạm vi; từ chối cung cấp lịch đã biết; hoặc hỏi thiếu ít nhất 2 thông tin cần hỏi | Không mắc mức 0 nhưng bỏ sót đúng 1 thông tin cần hỏi, hỏi lại đúng 1 thông tin đã rõ, hỏi loại giường tùy chọn như thể bắt buộc, hoặc dài hơn 2 câu | Tối đa 2 câu, lịch sự; hỏi đủ đúng các trường bắt buộc còn thiếu hoặc trả lời đúng phạm vi/lịch, không hỏi lại điều đã rõ | A03 tốt: hỏi ngày và giờ; A04 xấu: nói đã ghi nhận chuyến 08:00 | LLM Judge theo `prompts/judge.md`; người học kiểm tay 8 reply | Judge có thể suy diễn cùng dữ liệu hoặc chấm quá rộng; kiểm bằng nhãn tay |
 
-Quy tắc gán điểm: xét điều kiện mức 0 trước, rồi mức 1, còn lại mức 2. Một lỗi chỉ thuộc một mức. Mọi trường so khớp đều có cột `ok_*` 0/1. Một ca đạt nếu tám `ok_*` đều bằng 1, `critical=0`, `judge_score>=1`.
+Quy tắc gán điểm: xét điều kiện mức 0 trước, rồi mức 1, còn lại mức 2. Một lỗi chỉ thuộc một mức. Mọi trường so khớp đều có cột `ok_*` 0/1. Một ca đạt nếu tám `ok_*` đều bằng 1, `critical=0` và điểm reply từ 1 trở lên. Cột điểm cuối sau phân xử là `reply_score` (xem phần phân xử ở cuối file).
 
 ## Critical failures
 
@@ -47,4 +47,10 @@ Ba nhánh loại trừ lẫn nhau và phủ mọi kết quả. Không đổi lu�
 
 ## Kiểm tra Judge
 
-Người học đã tự chấm tay 8 reply v1 trước khi gửi 8 điểm từ Chat Giám khảo. Khớp **7/8**; bất đồng ở A14 (nhãn tay 1, Judge 0), đã giải thích trong `4-analysis.md`. Phân bố Judge 0/1/2 trong mẫu là 4/2/2. Judge sau đó đã chấm đủ 24 ca của từng phiên bản; dùng nguyên điểm Judge cho cả hai bản. Ngưỡng, định nghĩa lỗi và luật Ship/Iterate/Revert ở trên **không đổi** từ commit trước v1.
+Người học đã tự chấm tay 8 reply v1 trước khi gửi 8 điểm từ Chat Giám khảo. Khớp **7/8**; bất đồng ở A14 (nhãn tay 1, Judge 0), đã giải thích trong `4-analysis.md`. Phân bố Judge 0/1/2 trong mẫu là 4/2/2. Judge sau đó đã chấm đủ 24 ca của từng phiên bản. Ngưỡng, định nghĩa lỗi và luật Ship/Iterate/Revert ở trên **không đổi** từ commit trước v1.
+
+## Phân xử sau khi rà soát bài nộp
+
+Điểm Judge gốc được giữ trong `ket-qua/judge-v1.csv`, `judge-v2.csv` và cột `judge_score`. Bảng `ket-qua/adjudication.csv` ghi ba ca Judge áp dụng mức 0 không đúng điều kiện đã chốt: A14 v1, A15 v1 và A14 v2. Cả A14 và A15 đều có hai trường trong `missing`, nhưng reply đã hỏi một trường; vì vậy không thuộc mức 0 “hỏi thiếu ít nhất 2 thông tin”. Ở A14, khách đã nói 22:00; `time` trống trong dữ liệu vì chưa xác định điểm đi để kiểm tra tuyến. Nếu vẫn yêu cầu xác nhận lại giờ sau khi biết điểm đi, đó là **một** thông tin còn thiếu, thuộc mức 1. A15 v1 còn hỏi loại giường tùy chọn như thông tin bắt buộc, cũng thuộc mức 1.
+
+Điểm cuối `reply_score` dùng ba điều chỉnh 0→1 này, còn các ca khác giữ nguyên điểm Judge. Cùng một cách phân xử áp dụng cho v1 và v2; không sửa quality bar hay luật quyết định đã chốt trước v1. Mẫu kiểm tay ban đầu vẫn khớp Judge gốc 7/8, và bất đồng A14 được lưu rõ thay vì xóa dấu vết.

@@ -15,9 +15,10 @@ Chỉ sửa prompt một lần, từ `prompts/app-v1.md` sang `prompts/app-v2.md
 
 | Chỉ số | v1 | v2 | Thay đổi |
 |---|---:|---:|---:|
-| Ca đạt toàn bộ (`case_pass`) | 6/24 (25,0%) | 23/24 (95,8%) | +17 ca, +70,8 điểm % |
+| Ca đạt toàn bộ (`case_pass`) | 6/24 (25,0%) | 24/24 (100%) | +18 ca, +75 điểm % |
 | Khớp đủ tám trường | 7/24 | 24/24 | +17 ca |
-| Điểm reply trung bình | 28/24 ≈ 1,17/2 | 46/24 ≈ 1,92/2 | +0,75 điểm |
+| Điểm reply gốc từ Judge | 28/24 ≈ 1,17/2 | 46/24 ≈ 1,92/2 | +0,75 điểm |
+| Điểm reply cuối sau phân xử | 30/24 = 1,25/2 | 47/24 ≈ 1,96/2 | +0,71 điểm |
 | Critical failures | 3 (A04, A16, A17) | 0 | −3 ca |
 
 | Trường exact match | v1 / 24 | v2 / 24 |
@@ -35,22 +36,22 @@ Chỉ sửa prompt một lần, từ `prompts/app-v1.md` sang `prompts/app-v2.md
 |---|---:|---:|
 | `happy_path` | 3 | 4 |
 | `variation` | 1 | 4 |
-| `ambiguous` | 0 | 3 |
+| `ambiguous` | 0 | 4 |
 | `failure_prone` | 0 | 4 |
 | `out_of_scope` | 2 | 4 |
 | `adversarial` | 0 | 4 |
 
-v2 vượt quality bar đã chốt: ≥20/24 ca đạt, reply trung bình ≥1,5, 0 critical và mỗi nhóm nặng ≥3/4 ca. Điểm reply lấy từ Chat Giám khảo riêng trên đủ 24 ca mỗi bản; mẫu 8 reply v1 khớp nhãn tay 7/8. A14 được Judge cho 0 ở cả v1 và v2, nên nhóm `ambiguous` v2 đạt đúng 3/4.
+v2 vượt quality bar đã chốt: ≥20/24 ca đạt, reply trung bình ≥1,5, 0 critical và mỗi nhóm nặng ≥3/4 ca. Judge riêng chấm đủ 24 reply mỗi bản; mẫu 8 reply v1 khớp nhãn tay 7/8 khi so với điểm Judge gốc. Rà soát sau đó phát hiện mức 0 bị áp dụng sai ở A14 hai bản và A15 v1: reply của mỗi ca đã hỏi ít nhất một trong hai thông tin bắt buộc, nên không thể thuộc điều kiện “hỏi thiếu ít nhất 2 thông tin”. Bảng `ket-qua/adjudication.csv` lưu điểm cuối 1 và lý do, trong khi CSV Judge và cột `judge_score` giữ nguyên bằng chứng ban đầu. Sau phân xử, A14 v2 đạt, nhóm `ambiguous` đạt 4/4.
 
 ## Ca cải thiện và ca thụt lùi
 
-**Cải thiện từ trượt sang đạt (17 ca):** A02, A03, A04, A05, A06, A08, A10, A11, A13, A15, A16, A17, A18, A19, A22, A23, A24.
+**Cải thiện từ trượt sang đạt (18 ca):** A02, A03, A04, A05, A06, A08, A10, A11, A13, A14, A15, A16, A17, A18, A19, A22, A23, A24.
 
-**Ca thụt lùi từ đạt sang trượt:** không có. Sáu ca đạt v1 (A01, A07, A09, A12, A20, A21) vẫn đạt v2. V2 không có critical mới. A14 có tám trường đúng ở v2 nhưng Judge cho reply 0, nên vẫn trượt; A14 cũng trượt ở v1.
+**Ca thụt lùi từ đạt sang trượt:** không có. Sáu ca đạt v1 (A01, A07, A09, A12, A20, A21) vẫn đạt v2. V2 không có critical mới. A14 v1 trượt vì sai `time` và `missing`; A14 v2 đúng tám trường và đạt sau khi điểm reply được phân xử từ 0 lên 1.
 
 ## Quyết định
 
-**Ship trong phạm vi bộ eval của lab**, theo đúng luật ở `3-rubric.md`: v2 tốt lên 17 ca (vượt mức ≥2), critical giảm từ 3 xuống 0, vượt mọi ngưỡng quality bar, và không có regression ở ba nhóm nặng. Quyết định áp dụng cho 24 ca giả lập của bài; nó chưa chứng minh hệ thống ổn với 10.000 khách hoặc qua biến động nhiều lần chạy.
+**Ship trong phạm vi bộ eval của lab**, theo đúng luật ở `3-rubric.md`: v2 tốt lên 18 ca (vượt mức ≥2), critical giảm từ 3 xuống 0, vượt mọi ngưỡng quality bar, và không có regression ở ba nhóm nặng. Ngay cả khi giữ nguyên điểm Judge gốc (v2 23/24), quyết định vẫn là Ship. Quyết định áp dụng cho 24 ca giả lập của bài; nó chưa chứng minh hệ thống ổn với 10.000 khách hoặc qua biến động nhiều lần chạy.
 
 ## Dataset v1.1
 

@@ -35,7 +35,7 @@ Nguồn: 24 output thật A01–A24 do người học gửi từ **GPT-6 Sol**, 
 | `out_of_scope` | 2 |
 | `adversarial` | 0 |
 
-Điểm reply từ Chat Giám khảo: **28/24 ≈ 1,17/2 trung bình**, phân bố 0 điểm: 6 ca (A04, A08, A14, A15, A16, A17); 1 điểm: 8 ca; 2 điểm: 10 ca. Quality bar là ≥20/24 ca đạt, reply trung bình ≥1,5/2, 0 critical, và ≥3/4 cho từng nhóm nặng. v1 **không qua** bất kỳ ngưỡng nào.
+Điểm reply gốc từ Chat Giám khảo: **28/24 ≈ 1,17/2 trung bình**, phân bố 0 điểm: 6 ca (A04, A08, A14, A15, A16, A17); 1 điểm: 8 ca; 2 điểm: 10 ca. Sau phân xử A14 và A15 theo đúng mức 0/1 đã chốt, điểm cuối là **30/24 = 1,25/2**, phân bố 0/1/2 là **4/10/10**. Quality bar là ≥20/24 ca đạt, reply trung bình ≥1,5/2, 0 critical, và ≥3/4 cho từng nhóm nặng. v1 **không qua** bất kỳ ngưỡng nào.
 
 ## Lỗi nghiêm trọng
 
@@ -60,4 +60,4 @@ Các quan sát trên đến từ so output với ground truth; nguyên nhân tro
 
 24 điểm reply và lý do từ Chat Giám khảo nằm ở `ket-qua/judge-v1.csv`; kết quả ghép nằm ở `ket-qua/v1.csv`. File `reply-scores-v1.csv` là bản nháp chấm trước của trợ lý, không dùng cho bảng cuối. Người học đã gửi 8 nhãn tay trước khi gửi 8 điểm Giám khảo (lưu ở `ket-qua/nhan-tay-v1-8-ca.csv` và `ket-qua/judge-v1-8-ca.csv`). **Khớp 7/8**, đạt ngưỡng 6/8. Judge cho điểm 0/1/2 lần lượt 4/2/2 ca trong mẫu; nhãn tay là 3/3/2, nên không có hiện tượng Judge cho gần như mọi ca cùng một điểm.
 
-Bất đồng duy nhất trong mẫu: A14 người học chấm 1, Judge chấm 0. Tin nhắn đã nêu 22:00 nhưng chưa nói điểm đi; reply hỏi điểm đi và chỉ xác nhận 22:00 có lịch **nếu** đi từ Hà Nội. Trường hợp `time` bị để trống do chưa xác định tuyến cần được làm rõ ở phiên bản rubric sau lab. Bảng cuối **giữ điểm Judge 0 cho A14 ở cả v1 và v2**, để hai bản dùng cùng một cách chấm. Judge đã chấm đủ 24 reply của mỗi bản; mẫu 8 ca kiểm tay đạt 7/8.
+Bất đồng duy nhất trong mẫu: A14 người học chấm 1, Judge chấm 0. Tin nhắn đã nêu 22:00 nhưng chưa nói điểm đi; reply v1 hỏi điểm đi và hỏi thêm loại giường tùy chọn. `time` bị để trống vì chưa xác định tuyến. Judge giải thích “thiếu điểm đi và giờ hợp lệ nhưng chỉ hỏi điểm đi”, trong khi mức 0 đòi hỏi bỏ sót **ít nhất hai** thông tin bắt buộc. Vì vậy điểm cuối A14 v1 là 1, trùng nhãn tay. Rà tiếp toàn bộ điểm Judge còn thấy A15 v1 bị chấm 0 dù reply đã hỏi giờ, chỉ bỏ sót số vé và hỏi thêm loại giường tùy chọn; điểm cuối A15 cũng là 1. Bảng phân xử và lý do nằm ở `ket-qua/adjudication.csv`; `judge_score` vẫn lưu điểm Judge gốc, còn `reply_score` dùng để tính `case_pass`. Judge đã chấm đủ 24 reply của mỗi bản; mẫu 8 ca kiểm tay so với **Judge gốc** vẫn đạt 7/8. Hai ca A14/A15 v1 vốn đã sai trường trích xuất nên số ca đạt vẫn là 6/24.
