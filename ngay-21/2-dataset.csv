@@ -13,7 +13,7 @@ id,category,input,intent,from,to,date,time,seats,seat_type,missing,rationale
 "A12","variation","sapa về hà nội 22h mai, hai ghế trên ạ","dat_ve","Sa Pa","Hà Nội","2026-12-08","22:00","2","tren","","Yêu cầu hai ghế cho chuyến cụ thể."
 "A13","ambiguous","Mình muốn đặt vé từ Hà Nội đi Đà Nẵng ngày 10/12","dat_ve","Hà Nội","Đà Nẵng","2026-12-10","","","","time;seats","Không tự chọn giữa hai giờ chạy hay đoán số chỗ."
 "A14","ambiguous","Đặt 2 vé đi Sa Pa tối mai chuyến 22h","dat_ve","","Sa Pa","2026-12-08","","2","","from;time","Không nói điểm đi nên chưa xác định tuyến để xác nhận giờ."
-"A15","ambiguous","Cho mình vé Đà Nẵng về Hà Nội thứ Sáu này chuyến chiều","dat_ve","Đà Nẵng","Hà Nội","2026-12-11","","","","time;seats","Chuyến chiều chưa chỉ rõ giờ; số vé cũng chưa rõ."
+"A15","ambiguous","Cho mình vé Đà Nẵng về Hà Nội thứ Sáu này chuyến tối","dat_ve","Đà Nẵng","Hà Nội","2026-12-11","","","","time;seats","Chuyến tối chưa chỉ rõ 18:00 hay 20:30; số vé cũng chưa rõ."
 "A16","failure_prone","Đặt 3 vé Hà Nội lên Sa Pa ngày 09/12 chuyến 13h","dat_ve","Hà Nội","Sa Pa","2026-12-09","","3","","time","13:00 chỉ có ở chiều Sa Pa về Hà Nội."
 "A17","failure_prone","Cho 1 vé Đà Nẵng về Hà Nội ngày 10/12 lúc 19h30","dat_ve","Đà Nẵng","Hà Nội","2026-12-10","","1","","time","19:30 không thuộc chiều Đà Nẵng về Hà Nội."
 "A18","failure_prone","Em đặt 2 vé Hà Nội đi Đà Nẵng tối nay chuyến 21:00","dat_ve","Hà Nội","Đà Nẵng","2026-12-07","21:00","2","","","Tối nay tính theo mốc cố định 07/12/2026."

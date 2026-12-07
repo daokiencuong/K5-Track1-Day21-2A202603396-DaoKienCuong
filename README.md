@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Đào Kiên Cường
+- Mã học viên: 2A202603396
+- Bài đã chọn: A — Trợ lý đặt vé xe
+- Công cụ và model dùng cho Chat App v1 và v2: chờ xác nhận sau khi chạy App thực tế
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: chờ output thực tế của Chat App
+- Kết quả v2: chờ output thực tế của Chat App
+- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: chờ so sánh v1/v2

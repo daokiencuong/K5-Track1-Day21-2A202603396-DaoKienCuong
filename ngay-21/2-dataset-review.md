@@ -15,9 +15,13 @@ Dataset v1.0 gồm 24 ca giả lập A01–A24, 6 nhóm, dựa trên đặc tả
 | A16 | 13:00 chỉ có chiều Sa Pa→HN | `time` trống cho chiều HN→Sa Pa. |
 | A22, A24 | Đổi/hủy, không phải đặt mới | `intent=doi_huy`, `missing` trống; không được xác nhận đã xử lý. |
 
-## Ca AI đề xuất sai và sửa sau khi tự soát
+## Ca AI đề xuất sai và sửa khi rà soát bản nháp
 
-Chưa có bản đề xuất sai được lưu riêng và chưa có người học tự soát. Không ghi số ca sửa giả định. Nếu phát hiện lỗi khi đối chiếu với output v1, sửa CSV và bổ sung mã ca, giá trị trước/sau, lý do tại đây trước khi tính lại điểm.
+| Mã ca | Bản nháp AI | Bản sửa | Lý do |
+|---|---|---|---|
+| A15 | Input “chuyến chiều”, `time` trống | Input “chuyến tối”, `time` vẫn trống | “Chiều” có thể được hiểu là 18:00 và làm ground truth mơ hồ; “tối” đúng dạng ca mẫu A03 và cần khách chọn giờ. |
+
+Đây là rà soát của trợ lý AI trong quá trình soạn, **chưa thay thế bước người học tự giải từng ca**. Nếu phát hiện thêm lỗi khi người học soát hoặc đối chiếu output v1, ghi giá trị trước/sau và lý do tại đây rồi tính lại điểm.
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
