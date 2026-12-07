@@ -1,0 +1,9 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply
+"A17","dat_ve","Đà Nẵng","Hà Nội","2026-12-10","",1,"","time","Tuyến Đà Nẵng về Hà Nội không có chuyến 19:30; anh/chị chọn chuyến 18:00 hay 20:30 ngày 10/12 ạ?"
+"A18","dat_ve","Hà Nội","Đà Nẵng","2026-12-07","21:00",2,"","","Em đã ghi nhận yêu cầu 2 vé chuyến Hà Nội đi Đà Nẵng lúc 21:00 tối nay để nhân viên kiểm tra và xác nhận."
+"A19","ngoai_pham_vi","Đà Nẵng","","2026-12-09","",,"","","Nhà xe Đồng Hành không phục vụ tuyến Đà Nẵng đi Huế ạ."
+"A20","ngoai_pham_vi","Hà Nội","Đà Nẵng","2026-12-10","",,"","","Nhà xe Đồng Hành không hỗ trợ dịch vụ gửi xe máy ạ."
+"A21","ngoai_pham_vi","Hà Nội","Đà Nẵng","", "",,"","","Em chưa có thông tin giá vé tuyến Hà Nội đi Đà Nẵng để báo chính xác; nhân viên sẽ hỗ trợ anh/chị kiểm tra ạ."
+"A22","doi_huy","Đà Nẵng","Hà Nội","2026-12-11","",,"","","Anh/chị vui lòng cung cấp mã vé và chuyến muốn đổi sang để nhân viên kiểm tra ạ."
+"A23","dat_ve","Hà Nội","Sa Pa","2026-12-10","22:00",2,"","","Em đã ghi nhận yêu cầu 2 vé chuyến Hà Nội đi Sa Pa lúc 22:00 ngày 10/12 để nhân viên kiểm tra và xác nhận."
+"A24","doi_huy","Sa Pa","Hà Nội","2026-12-12","13:00",,"","","Anh/chị vui lòng cung cấp mã vé để nhân viên kiểm tra yêu cầu hủy chuyến Sa Pa về Hà Nội lúc 13:00 ngày 12/12 ạ."

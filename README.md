@@ -89,10 +89,10 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 - Họ và tên: Đào Kiên Cường
 - Mã học viên: 2A202603396
 - Bài đã chọn: A — Trợ lý đặt vé xe
-- Công cụ và model dùng cho Chat App v1 và v2: GPT-6 Sol (tên công cụ và model v2 cần xác nhận)
+- Công cụ và model dùng cho Chat App v1 và v2: Codex, GPT-6 Sol ở cả hai bản
 
 ## Ba dòng trả lời sếp
 
 - Kết quả v1: 6/24 ca đạt (25,0%), reply trung bình 1,25/2, 3 critical failures; điểm reply do trợ lý AI chấm theo rubric, chưa kiểm Judge độc lập
-- Kết quả v2: chờ output thực tế của Chat App
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: chờ so sánh v1/v2
+- Kết quả v2: 24/24 ca đạt (100%), reply trung bình 1,96/2, 0 critical failures; điểm reply toàn bộ do trợ lý AI chấm theo rubric, cần đối chiếu Judge đầy đủ
+- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: **Ship trong phạm vi bộ eval của lab** vì tăng 18 ca đạt, hết critical và không có regression ở nhóm nặng; xem `ngay-21/5-decision.md`

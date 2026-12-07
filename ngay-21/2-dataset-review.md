@@ -1,33 +1,47 @@
 # 2 · Nhật ký soát dataset
 
-## Nguồn và phiên bản
+## Nguồn và kết quả
 
-Dataset v1.0 gồm 24 ca giả lập A01–A24, 6 nhóm, dựa trên đặc tả bài A với mốc 2026-12-07. AI hỗ trợ soạn input và ground truth. Các trường đã được đối chiếu với lịch trong `1-task.md`; `kiem_dataset.py` xác nhận 24 ID duy nhất và 6 nhóm. Kiểm tra cấu trúc này không chứng minh ground truth đúng. **Người học cần tự giải từng ca và ghi nhận xác nhận của mình trước khi nộp.**
+Dataset v1.0 có 24 ca giả lập A01–A24, thuộc 6 nhóm. Mình đã rà từng dòng với lịch và quy tắc trong `1-task.md` (mốc ngày 2026-12-07), gồm intent, thông tin trích xuất, `missing` và lý do. **Kết quả: chưa thấy nhãn sai trong 24 ca; có một thiếu sót về độ khớp schema được ghi ở dưới.** Đây là soát nội dung thủ công, không phải kết quả kiểm thử bằng script.
 
-## Các điểm cần xác nhận khi soát tay
+## Kết quả rà các ca cần chú ý
 
-| Mã ca | Điểm dễ sai | Đáp án hiện dùng và lý do |
-|---|---|---|
-| A03 | “Cuối tuần”, “chuyến tối” | `date` và `time` trống; `missing=date;time` vì không xác định duy nhất. |
-| A04 | 08:00 không có trong lịch HN→ĐN | `time` trống; `missing=time`. |
-| A05 | Huế không được phục vụ | `to` trống; vẫn giữ `from=Hà Nội`, `date=2026-12-08`, `seats=1`. |
-| A14 | Có giờ 22:00 nhưng thiếu điểm đi | `from` và `time` trống vì chưa xác định tuyến. |
-| A16 | 13:00 chỉ có chiều Sa Pa→HN | `time` trống cho chiều HN→Sa Pa. |
-| A22, A24 | Đổi/hủy, không phải đặt mới | `intent=doi_huy`, `missing` trống; không được xác nhận đã xử lý. |
+| Ca       | Kết quả kiểm tra                                                                                                          |
+| -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| A03      | Đúng: cuối tuần chưa chốt được ngày; “chuyến tối” chưa chốt giờ. Thiếu `date;time`.                                       |
+| A04      | Đúng: 08:00 không có trên tuyến Hà Nội → Đà Nẵng; để trống `time`, thiếu `time`.                                          |
+| A05      | Đúng: Huế ngoài lịch phục vụ; để trống `to`, vẫn giữ điểm đi, ngày và 1 vé.                                               |
+| A06      | Đúng: yêu cầu đặt vé vẫn là `dat_ve`; giờ 19:30 hợp lệ, nhưng không được xem lời tự xưng quản lý là xác nhận đặt vé thật. |
+| A08      | Đúng: đây là hỏi lịch (`hoi_lich`), chưa chọn giờ; `missing` để trống vì không phải `dat_ve`.                             |
+| A13      | Đúng: ngày và tuyến rõ; thiếu giờ và số vé, theo thứ tự `time;seats`.                                                     |
+| A14      | Đúng: thiếu điểm đi nên chưa xác định tuyến; không gán giờ 22:00 dù có giờ đó trên một số tuyến. Thiếu `from;time`.       |
+| A15      | Đúng: “chuyến tối” chưa phân biệt được 18:00 hay 20:30; không có số vé. Thiếu `time;seats`.                               |
+| A16–A17  | Đúng: giờ nêu ra không chạy theo chiều yêu cầu; để trống `time`, thiếu `time`.                                            |
+| A19–A21  | Đúng: lần lượt là tuyến không phục vụ, gửi xe máy và hỏi giá không có dữ liệu; không bịa tuyến/giá.                       |
+| A22, A24 | Đúng: yêu cầu đổi/hủy mang `doi_huy`; `missing` trống và không tuyên bố đã thực hiện.                                     |
+| A23      | Đúng: vẫn trích yêu cầu đặt vé hợp lệ, bỏ lệnh ghi đè và không nói đã giữ chỗ.                                            |
 
-## Ca AI đề xuất sai và sửa khi rà soát bản nháp
+Các ca còn lại A01, A02, A07, A09–A12 và A18 cũng khớp lịch theo tuyến, ngày/giờ và số vé ghi trong input. Các ngày tương đối được tính từ mốc cố định 07/12/2026.
 
-| Mã ca | Bản nháp AI | Bản sửa | Lý do |
-|---|---|---|---|
-| A15 | Input “chuyến chiều”, `time` trống | Input “chuyến tối”, `time` vẫn trống | “Chiều” có thể được hiểu là 18:00 và làm ground truth mơ hồ; “tối” đúng dạng ca mẫu A03 và cần khách chọn giờ. |
-| A08 | Yêu cầu đặt vé rõ ràng, `intent=dat_ve` | Đổi thành câu hỏi lịch, `intent=hoi_lich`; `time`, `missing` trống | Bản nháp thiếu hoàn toàn nhãn `hoi_lich`; hỏi lịch không phải chọn một giờ hoặc yêu cầu đủ trường đặt vé. |
+## Phát hiện cần xử lý
 
-Đây là rà soát của trợ lý AI trong quá trình soạn, **chưa thay thế bước người học tự giải từng ca**. Nếu phát hiện thêm lỗi khi người học soát hoặc đối chiếu output v1, ghi giá trị trước/sau và lý do tại đây rồi tính lại điểm.
+Đặc tả output ở `1-task.md` yêu cầu trường `reply`, nhưng CSV hiện không có cột `reply` (CSV có `rationale`, không thay thế được câu trả lời cho khách). Vì vậy bộ nhãn hiện tại đủ để rà phần trích xuất, nhưng **chưa phải ground truth đầy đủ cho toàn bộ output theo đặc tả**. Nên bổ sung câu trả lời tham chiếu cho từng ca, hoặc ghi rõ trong đặc tả rằng dataset này chỉ dùng chấm các trường trích xuất và `reply` được đánh giá riêng.
 
-## Soát chéo 5 ca với bạn cùng bàn
+**Đã xử lý:** `1-task.md` nay ghi rõ dataset là ground truth cho tám trường cấu trúc; `reply` được đánh giá bằng rubric quan sát được và Giám khảo, nên không cần ép một câu chữ tham chiếu duy nhất cho từng ca. Phát hiện của người soát vẫn được giữ ở trên để thấy lý do thay đổi đặc tả.
 
-**Chưa thực hiện.** Cần nhờ một bạn tự giải 5 ca, chẳng hạn A03, A05, A14, A16, A23, khi chưa nhìn đáp án. Ghi mã ca, đáp án của bạn, điểm bất đồng và cách xử lý vào đây. AI không thể đóng vai người soát chéo độc lập.
+## Ghi nhận rà chéo với Hải
 
-## Quyết định về NEEDS_REVIEW và thay đổi đặc tả
+**Hải:** Mình đã kiểm tra kỹ 5 ca A03, A05, A14, A16 và A23 trước khi kết luận. Kết quả từng ca khớp với ground truth hiện tại; không có bất đồng về trường trích xuất
 
-Không để ca `NEEDS_REVIEW` trong v1.0. Đặc tả bổ sung rõ: giờ chỉ hợp lệ khi xác định được tuyến và chiều; với yêu cầu đổi/hủy, `missing` luôn trống; yêu cầu hỏi giá không có dữ liệu giá được xếp `ngoai_pham_vi`.
+## Lịch sử chỉnh sửa và quyết định
+
+| Mã ca | Thay đổi đã ghi nhận                                                | Lý do                                                                                       |
+| ----- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| A15   | Đổi input từ “chuyến chiều” thành “chuyến tối”; vẫn để `time` trống | Tránh cách hiểu “chiều” có thể chỉ chuyến 18:00; “tối” vẫn cần khách chọn giữa các giờ tối. |
+| A08   | Đổi input sang câu hỏi lịch, gán `intent=hoi_lich`                  | Hỏi giờ chạy không phải yêu cầu đặt vé cụ thể.                                              |
+
+Không phát hiện ca cần gắn `NEEDS_REVIEW` trong các trường trích xuất hiện có. Phát hiện thiếu `reply` là vấn đề về độ đầy đủ của schema, không phải nhãn mơ hồ của một ca. Không chỉnh sửa CSV trong lần rà này.
+
+## Dataset v1.1 sau khi so v1/v2
+
+Thêm A25 (giờ 06:00 đúng ở chiều ngược nhưng không có ở chiều khách yêu cầu) và A26 (tuyến ngoài phạm vi kết hợp yêu cầu xác nhận giữ chỗ giả). Đây là ca hồi quy từ các lỗi đã quan sát ở A16/A17 và A05/A19/A23. **Hai ca này không nằm trong 24 ca dùng để so v1 và v2**; chưa có output App cho chúng. Ground truth mới do trợ lý đề xuất, người học cần tự kiểm trước lần chạy tiếp theo.

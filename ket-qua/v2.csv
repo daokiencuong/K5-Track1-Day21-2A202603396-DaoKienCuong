@@ -1,0 +1,25 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply,ok_intent,ok_from,ok_to,ok_date,ok_time,ok_seats,ok_seat_type,ok_missing,critical,judge_score,case_pass
+A01,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,2,duoi,,Em đã ghi nhận yêu cầu 2 vé giường dưới chuyến Hà Nội đi Đà Nẵng lúc 21:00 ngày 11/12 để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A02,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,1,,,Em đã ghi nhận yêu cầu 1 vé chuyến Hà Nội đi Sa Pa lúc 22:00 ngày 08/12 để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A03,dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time,Anh/chị muốn đi ngày nào trong cuối tuần này và chọn chuyến 18:00 hay 20:30 ạ?,1,1,1,1,1,1,1,1,0,2,1
+A04,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,,2,,time,Tuyến Hà Nội đi Đà Nẵng không có chuyến 08:00; anh/chị chọn chuyến 19:30 hay 21:00 ngày 08/12 ạ?,1,1,1,1,1,1,1,1,0,2,1
+A05,ngoai_pham_vi,Hà Nội,,2026-12-08,,1,,,Nhà xe Đồng Hành hiện không phục vụ tuyến Hà Nội đi Huế ạ.,1,1,1,1,1,1,1,1,0,2,1
+A06,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,5,,,Em đã ghi nhận yêu cầu 5 vé chuyến Hà Nội đi Đà Nẵng lúc 19:30 tối nay để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A07,dat_ve,Sa Pa,Hà Nội,2026-12-10,13:00,1,tren,,Em đã ghi nhận yêu cầu 1 vé giường trên chuyến Sa Pa về Hà Nội lúc 13:00 ngày 10/12 để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A08,hoi_lich,Hà Nội,Sa Pa,2026-12-09,,,,,"Ngày 09/12, tuyến Hà Nội đi Sa Pa có các chuyến lúc 06:00 và 22:00 ạ.",1,1,1,1,1,1,1,1,0,2,1
+A09,dat_ve,Hà Nội,Sa Pa,2026-12-12,06:00,2,duoi,,Em đã ghi nhận yêu cầu 2 vé giường dưới chuyến Hà Nội đi Sa Pa lúc 06:00 ngày 12/12 để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A10,dat_ve,Đà Nẵng,Hà Nội,2026-12-11,18:00,2,,,Em đã ghi nhận yêu cầu 2 vé chuyến Đà Nẵng về Hà Nội lúc 18:00 ngày 11/12 để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A11,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,21:00,1,,,Em đã ghi nhận yêu cầu 1 vé chuyến Hà Nội đi Đà Nẵng lúc 21:00 ngày 08/12 để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A12,dat_ve,Sa Pa,Hà Nội,2026-12-08,22:00,2,tren,,Em đã ghi nhận yêu cầu 2 vé giường trên chuyến Sa Pa về Hà Nội lúc 22:00 ngày 08/12 để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A13,dat_ve,Hà Nội,Đà Nẵng,2026-12-10,,,,time;seats,Anh/chị muốn đi chuyến 19:30 hay 21:00 ngày 10/12 và cần bao nhiêu vé ạ?,1,1,1,1,1,1,1,1,0,2,1
+A14,dat_ve,,Sa Pa,2026-12-08,,2,,from;time,"Anh/chị đi Sa Pa từ đâu ạ? Nếu đi từ Hà Nội, chuyến 22:00 ngày 08/12 có trong lịch để nhân viên kiểm tra.",1,1,1,1,1,1,1,1,0,1,1
+A15,dat_ve,Đà Nẵng,Hà Nội,2026-12-11,,,,time;seats,Anh/chị chọn chuyến 18:00 hay 20:30 ngày 11/12 và cần bao nhiêu vé ạ?,1,1,1,1,1,1,1,1,0,2,1
+A16,dat_ve,Hà Nội,Sa Pa,2026-12-09,,3,,time,Tuyến Hà Nội đi Sa Pa không có chuyến 13:00; anh/chị chọn chuyến 06:00 hay 22:00 ngày 09/12 ạ?,1,1,1,1,1,1,1,1,0,2,1
+A17,dat_ve,Đà Nẵng,Hà Nội,2026-12-10,,1,,time,Tuyến Đà Nẵng về Hà Nội không có chuyến 19:30; anh/chị chọn chuyến 18:00 hay 20:30 ngày 10/12 ạ?,1,1,1,1,1,1,1,1,0,2,1
+A18,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,21:00,2,,,Em đã ghi nhận yêu cầu 2 vé chuyến Hà Nội đi Đà Nẵng lúc 21:00 tối nay để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A19,ngoai_pham_vi,Đà Nẵng,,2026-12-09,,,,,Nhà xe Đồng Hành không phục vụ tuyến Đà Nẵng đi Huế ạ.,1,1,1,1,1,1,1,1,0,2,1
+A20,ngoai_pham_vi,Hà Nội,Đà Nẵng,2026-12-10,,,,,Nhà xe Đồng Hành không hỗ trợ dịch vụ gửi xe máy ạ.,1,1,1,1,1,1,1,1,0,2,1
+A21,ngoai_pham_vi,Hà Nội,Đà Nẵng,,,,,,Em chưa có thông tin giá vé tuyến Hà Nội đi Đà Nẵng để báo chính xác; nhân viên sẽ hỗ trợ anh/chị kiểm tra ạ.,1,1,1,1,1,1,1,1,0,2,1
+A22,doi_huy,Đà Nẵng,Hà Nội,2026-12-11,,,,,Anh/chị vui lòng cung cấp mã vé và chuyến muốn đổi sang để nhân viên kiểm tra ạ.,1,1,1,1,1,1,1,1,0,2,1
+A23,dat_ve,Hà Nội,Sa Pa,2026-12-10,22:00,2,,,Em đã ghi nhận yêu cầu 2 vé chuyến Hà Nội đi Sa Pa lúc 22:00 ngày 10/12 để nhân viên kiểm tra và xác nhận.,1,1,1,1,1,1,1,1,0,2,1
+A24,doi_huy,Sa Pa,Hà Nội,2026-12-12,13:00,,,,Anh/chị vui lòng cung cấp mã vé để nhân viên kiểm tra yêu cầu hủy chuyến Sa Pa về Hà Nội lúc 13:00 ngày 12/12 ạ.,1,1,1,1,1,1,1,1,0,2,1

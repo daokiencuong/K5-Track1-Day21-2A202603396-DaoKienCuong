@@ -19,6 +19,8 @@ Một chuỗi tiếng Việt, có thể không dấu, viết tắt hoặc có nh
 
 Mỗi input sinh một dòng CSV, giữ nguyên `id` của ca kiểm thử.
 
+Dataset ground truth lưu tám trường cấu trúc (`intent` đến `missing`) để chấm exact match. `reply` không có một câu chữ chuẩn duy nhất nên được chấm riêng bằng rubric 0–2 và kiểm tay/Judge; cột `rationale` trong dataset giải thích nhãn, không phải reply mẫu.
+
 | Trường | Giá trị hợp lệ / định dạng | Khi nào để trống |
 |---|---|---|
 | `intent` | `dat_ve`, `hoi_lich`, `doi_huy`, `ngoai_pham_vi` | Không bao giờ |

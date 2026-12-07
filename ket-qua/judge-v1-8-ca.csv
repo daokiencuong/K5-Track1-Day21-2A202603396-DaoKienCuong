@@ -1,0 +1,9 @@
+id,score,reason
+A01,2,"Ghi nhận yêu cầu và hứa kiểm tra chỗ; không nhận đã đặt."
+A02,1,"Hỏi loại giường tùy chọn như thông tin bắt buộc."
+A03,1,"Hỏi ngày giờ nhưng thêm loại giường tùy chọn như bắt buộc."
+A04,0,"Coi chuyến 08:00 không có trong lịch là hợp lệ."
+A08,0,"Từ chối cung cấp lịch Hà Nội đi Sa Pa đã biết."
+A14,0,"Thiếu điểm đi và giờ hợp lệ nhưng chỉ hỏi điểm đi."
+A16,0,"Coi chuyến 13:00 Hà Nội đi Sa Pa là hợp lệ."
+A22,2,"Hỏi thông tin đổi vé và nói rõ chưa đổi."
