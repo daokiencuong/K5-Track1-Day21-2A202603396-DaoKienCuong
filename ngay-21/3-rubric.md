@@ -47,4 +47,4 @@ Ba nhánh loại trừ lẫn nhau và phủ mọi kết quả. Không đổi lu�
 
 ## Kiểm tra Judge
 
-Người học đã tự chấm tay 8 reply v1 trước khi gửi 8 điểm từ Chat Giám khảo. Khớp **7/8**; bất đồng ở A14 (nhãn tay 1, Judge 0), đã giải thích trong `4-analysis.md`. Phân bố Judge 0/1/2 là 4/2/2. Ngưỡng, định nghĩa lỗi và luật Ship/Iterate/Revert ở trên **không đổi** từ commit trước v1. Judge chưa chấm đầy đủ 24 ca của từng phiên bản.
+Người học đã tự chấm tay 8 reply v1 trước khi gửi 8 điểm từ Chat Giám khảo. Khớp **7/8**; bất đồng ở A14 (nhãn tay 1, Judge 0), đã giải thích trong `4-analysis.md`. Phân bố Judge 0/1/2 trong mẫu là 4/2/2. Judge sau đó đã chấm đủ 24 ca của từng phiên bản; dùng nguyên điểm Judge cho cả hai bản. Ngưỡng, định nghĩa lỗi và luật Ship/Iterate/Revert ở trên **không đổi** từ commit trước v1.
