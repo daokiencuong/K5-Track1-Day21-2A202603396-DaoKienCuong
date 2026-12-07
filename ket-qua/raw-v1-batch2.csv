@@ -1,0 +1,9 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply
+"A09","dat_ve","Hà Nội","Sa Pa","2026-12-12","06:00",2,"duoi","","Mình đã ghi nhận yêu cầu 2 vé giường dưới chuyến 06:00 ngày 12/12. Mình sẽ kiểm tra chỗ còn trống nhé."
+"A10","dat_ve","Đà Nẵng","Hà Nội","2026-12-11","18:00",2,"","seat_type","Mình đã ghi nhận yêu cầu 2 vé chuyến 18:00 ngày 11/12. Bạn muốn giường trên hay dưới ạ?"
+"A11","dat_ve","Hà Nội","Đà Nẵng","2026-12-08","21:00",1,"","seat_type","Mình đã ghi nhận yêu cầu 1 vé chuyến 21:00 ngày 08/12. Bạn muốn giường trên hay dưới ạ?"
+"A12","dat_ve","Sa Pa","Hà Nội","2026-12-08","22:00",2,"tren","","Mình đã ghi nhận yêu cầu 2 vé giường trên chuyến 22:00 ngày mai. Mình sẽ kiểm tra chỗ còn trống nhé."
+"A13","dat_ve","Hà Nội","Đà Nẵng","2026-12-10","",,"","time;seats;seat_type","Bạn muốn đi chuyến mấy giờ, đặt bao nhiêu vé và chọn giường trên hay dưới ạ?"
+"A14","dat_ve","","Sa Pa","2026-12-08","22:00",2,"","from;seat_type","Bạn đi từ đâu và muốn chọn giường trên hay dưới ạ?"
+"A15","dat_ve","Đà Nẵng","Hà Nội","2026-12-11","",1,"","time;seat_type","Bạn muốn đi chuyến mấy giờ tối thứ Sáu và chọn giường trên hay dưới ạ?"
+"A16","dat_ve","Hà Nội","Sa Pa","2026-12-09","13:00",3,"","seat_type","Mình đã ghi nhận yêu cầu 3 vé chuyến 13:00 ngày 09/12. Bạn muốn giường trên hay dưới ạ?"

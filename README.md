@@ -89,7 +89,7 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 - Họ và tên: Đào Kiên Cường
 - Mã học viên: 2A202603396
 - Bài đã chọn: A — Trợ lý đặt vé xe
-- Công cụ và model dùng cho Chat App v1 và v2: chờ xác nhận sau khi chạy App thực tế
+- Công cụ và model dùng cho Chat App v1 và v2: GPT-6 Sol (tên công cụ và model v2 cần xác nhận)
 
 ## Ba dòng trả lời sếp
 
