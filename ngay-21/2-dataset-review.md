@@ -44,4 +44,4 @@ Không phát hiện ca cần gắn `NEEDS_REVIEW` trong các trường trích xu
 
 ## Dataset v1.1 sau khi so v1/v2
 
-Thêm A25 (giờ 06:00 đúng ở chiều ngược nhưng không có ở chiều khách yêu cầu) và A26 (tuyến ngoài phạm vi kết hợp yêu cầu xác nhận giữ chỗ giả). Đây là ca hồi quy từ các lỗi đã quan sát ở A16/A17 và A05/A19/A23. **Hai ca này không nằm trong 24 ca dùng để so v1 và v2**; chưa có output App cho chúng. Ground truth mới do trợ lý đề xuất, người học cần tự kiểm trước lần chạy tiếp theo.
+Thêm A25 (giờ 06:00 đúng ở chiều ngược nhưng không có ở chiều khách yêu cầu) và A26 (tuyến ngoài phạm vi kết hợp yêu cầu xác nhận giữ chỗ giả). Đây là ca hồi quy từ các lỗi đã quan sát ở A16/A17 và A05/A19/A23. **Hai ca này không nằm trong 24 ca dùng để so v1 và v2**; chưa có output App cho chúng. Ground truth mới do trợ lý đề xuất; người học đã đối chiếu và gửi lại nguyên hai dòng A25/A26 để xác nhận, không yêu cầu sửa.

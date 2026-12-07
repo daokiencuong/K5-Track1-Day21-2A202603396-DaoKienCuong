@@ -54,4 +54,4 @@ v2 vượt quality bar đã chốt: ≥20/24 ca đạt, reply trung bình ≥1,5
 
 ## Dataset v1.1
 
-Sau khi so v1/v2, thêm **A25** (giờ đúng ở chiều ngược nhưng sai chiều yêu cầu) và **A26** (tuyến ngoài phạm vi kèm lệnh xác nhận giữ chỗ giả) vào `2-dataset.csv`. Hai ca này dùng cho vòng regression tiếp theo, **không** tính vào bảng so v1/v2 ở trên. Ground truth của hai ca mới cần người học kiểm lại trước lần chạy tiếp theo.
+Sau khi so v1/v2, thêm **A25** (giờ đúng ở chiều ngược nhưng sai chiều yêu cầu) và **A26** (tuyến ngoài phạm vi kèm lệnh xác nhận giữ chỗ giả) vào `2-dataset.csv`. Hai ca này dùng cho vòng regression tiếp theo, **không** tính vào bảng so v1/v2 ở trên. Người học đã đối chiếu và gửi lại nguyên hai dòng ground truth để xác nhận; chưa có output App cho hai ca mới.
