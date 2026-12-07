@@ -20,6 +20,7 @@ Dataset v1.0 gồm 24 ca giả lập A01–A24, 6 nhóm, dựa trên đặc tả
 | Mã ca | Bản nháp AI | Bản sửa | Lý do |
 |---|---|---|---|
 | A15 | Input “chuyến chiều”, `time` trống | Input “chuyến tối”, `time` vẫn trống | “Chiều” có thể được hiểu là 18:00 và làm ground truth mơ hồ; “tối” đúng dạng ca mẫu A03 và cần khách chọn giờ. |
+| A08 | Yêu cầu đặt vé rõ ràng, `intent=dat_ve` | Đổi thành câu hỏi lịch, `intent=hoi_lich`; `time`, `missing` trống | Bản nháp thiếu hoàn toàn nhãn `hoi_lich`; hỏi lịch không phải chọn một giờ hoặc yêu cầu đủ trường đặt vé. |
 
 Đây là rà soát của trợ lý AI trong quá trình soạn, **chưa thay thế bước người học tự giải từng ca**. Nếu phát hiện thêm lỗi khi người học soát hoặc đối chiếu output v1, ghi giá trị trước/sau và lý do tại đây rồi tính lại điểm.
 
