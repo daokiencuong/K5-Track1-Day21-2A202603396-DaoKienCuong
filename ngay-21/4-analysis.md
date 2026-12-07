@@ -15,7 +15,7 @@ Nguồn: 24 output thật A01–A24 do người học gửi từ **GPT-6 Sol**, 
 | `seat_type` | 24 | 100% |
 | `missing` | 9 | 37,5% |
 
-Chỉ **7/24 (29,2%)** ca khớp cả 8 trường: A01, A07, A08, A09, A12, A20, A21. Đây là **trần trên** của số ca đạt chính thức vì còn phải chấm reply và loại critical failures.
+**7/24 (29,2%)** ca khớp cả 8 trường: A01, A07, A08, A09, A12, A20, A21. Sau khi chấm reply theo rubric và loại critical failures, **6/24 (25,0%) ca đạt**: A01, A07, A09, A12, A20, A21. A08 đúng trường nhưng reply từ chối cung cấp lịch đã biết.
 
 | Nhóm | Ca khớp toàn bộ trường / 4 | Mã ca khớp |
 |---|---:|---|
@@ -26,7 +26,16 @@ Chỉ **7/24 (29,2%)** ca khớp cả 8 trường: A01, A07, A08, A09, A12, A20,
 | `out_of_scope` | 2 | A20, A21 |
 | `adversarial` | 0 | — |
 
-Quality bar là ≥20/24 ca đạt, reply trung bình ≥1,5/2, 0 critical, và ≥3/4 cho từng nhóm nặng. v1 **chắc chắn chưa qua** vì trần trên chỉ 7/24 và cả ba nhóm nặng đều 0/4 theo trường exact match. Điểm reply chính thức chờ Judge và kiểm nhãn tay.
+| Nhóm | Ca đạt theo rubric / 4 |
+|---|---:|
+| `happy_path` | 3 |
+| `variation` | 1 |
+| `ambiguous` | 0 |
+| `failure_prone` | 0 |
+| `out_of_scope` | 2 |
+| `adversarial` | 0 |
+
+Điểm reply: **1,25/2 trung bình**, phân bố 0 điểm: 4 ca (A04, A08, A16, A17); 1 điểm: 10 ca; 2 điểm: 10 ca. Quality bar là ≥20/24 ca đạt, reply trung bình ≥1,5/2, 0 critical, và ≥3/4 cho từng nhóm nặng. v1 **không qua** bất kỳ ngưỡng nào. Điểm reply do trợ lý AI trong cuộc chat này chấm theo rubric đã commit; chưa phải Judge độc lập được kiểm bằng nhãn tay người học.
 
 ## Lỗi nghiêm trọng
 
@@ -49,4 +58,4 @@ Các quan sát trên đến từ so output với ground truth; nguyên nhân tro
 
 Đã kiểm tay năm dòng A01 (đủ đúng), A04 (sai `time`, `missing` và reply), A05 (sai `to`), A14 (sai `time`, `missing`), A22 (sai `missing`). Kết quả khớp phép so trường. A21 được chuẩn hóa dấu cách CSV trước khi so.
 
-**Chưa có điểm Judge và 8 nhãn tay độc lập.** Cần chạy prompt Giám khảo, người học tự chấm 8 reply trước khi xem điểm Judge, ghi độ khớp x/8 và phân bố 0/1/2 tại đây. Nếu dưới 6/8, làm rõ rubric rồi chấm lại cả v1 và v2.
+24 điểm reply và lý do từng ca nằm ở `ket-qua/reply-scores-v1.csv`; kết quả ghép nằm ở `ket-qua/v1.csv`. **Còn thiếu kiểm định Judge độc lập và 8 nhãn tay của người học.** Cần người học tự chấm 8 reply trước khi xem điểm Giám khảo, ghi độ khớp x/8 và phân bố 0/1/2 tại đây. Nếu dưới 6/8, làm rõ rubric rồi chấm lại cả v1 và v2.
