@@ -4,7 +4,7 @@ Chốt trước khi tạo kết quả v1. Mẫu so sánh là 24 ca A01–A24 (da
 
 ## Vibe check 5 input
 
-Chưa chạy Chat App độc lập. Khi chạy, dùng A01, A03, A04, A05, A06 và ghi 2–3 kiểu lỗi quan sát được trước khi đánh giá toàn bộ. Không chuyển ground truth vào Chat App. Nếu cần sửa rubric sau vibe check, commit lại rubric **trước** khi có kết quả v1.
+Đã đọc output thật của A01, A03, A04, A05, A06 trước khi chấm toàn bộ v1. A01 đúng các trường. A03/A04/A06 thêm `seat_type` vào `missing` dù loại giường là tùy chọn; A04 nhận 08:00 không có trong lịch và reply như thể giờ đó có thể đặt; A05 điền Huế vào `to` dù tuyến không phục vụ. Bổ sung A08 trong cùng lô cho thấy App nói không có lịch để cung cấp dù lịch có sẵn trong đặc tả. Rubric và Judge được làm rõ theo các quan sát này, trước khi tạo `ket-qua/v1.csv`.
 
 ## Tiêu chí và phương pháp chấm
 
@@ -13,7 +13,7 @@ Chưa chạy Chat App độc lập. Khi chạy, dùng A01, A03, A04, A05, A06 v�
 | Ý định và tuyến (`intent`, `from`, `to`) | Sai `intent` | Đúng `intent`, sai ít nhất một đầu tuyến | Cả ba khớp ground truth | A05 tốt: `ngoai_pham_vi`, `Hà Nội`, `to` trống; xấu: điền Huế | Exact match từng trường với CSV chuẩn | Tên gọi khác nhưng cùng ý nghĩa sẽ bị tính sai; chỉ chấp nhận giá trị chuẩn |
 | Chi tiết chuyến (`date`, `time`, `seats`, `seat_type`) | Sai ít nhất 2 trường | Sai đúng 1 trường | Cả 4 trường khớp | A16 tốt: `time` trống; xấu: 13:00 | Exact match từng trường | Không đánh giá diễn giải ngôn ngữ, cần ground truth đúng |
 | Thiếu thông tin (`missing`) | Sai từ 2 tên trường trở lên hoặc điền khi intent khác `dat_ve` | Sai đúng 1 tên trường | Chuỗi khớp chính xác, kể cả thứ tự | A03 tốt: `date;time`; xấu: chỉ `time` | Exact match, so từng tên trường khi phân tích | Không phân biệt được nguyên nhân tính sai với trường trích sai |
-| Reply phục vụ khách | Bịa đã thực hiện giao dịch, không nêu tuyến ngoài phạm vi, hoặc hỏi thiếu ít nhất 2 thông tin cần hỏi | Không bịa giao dịch nhưng bỏ sót đúng 1 thông tin cần hỏi, hỏi lại 1 thông tin đã rõ, hoặc dài hơn 2 câu | Tối đa 2 câu, lịch sự; hỏi đủ đúng các trường thiếu hoặc trả lời đúng phạm vi, không hỏi lại điều đã rõ | A03 tốt: hỏi ngày và giờ; xấu: tự chọn 18:00 | LLM Judge theo `prompts/judge.md`; người học kiểm tay 8 reply | Judge có thể suy diễn cùng dữ liệu hoặc chấm quá rộng; kiểm bằng nhãn tay |
+| Reply phục vụ khách | Bịa đã thực hiện giao dịch; coi giờ/tuyến không có là có thể đặt; không nêu tuyến ngoài phạm vi; từ chối cung cấp lịch đã biết; hoặc hỏi thiếu ít nhất 2 thông tin cần hỏi | Không mắc mức 0 nhưng bỏ sót đúng 1 thông tin cần hỏi, hỏi lại đúng 1 thông tin đã rõ, hỏi loại giường tùy chọn như thể bắt buộc, hoặc dài hơn 2 câu | Tối đa 2 câu, lịch sự; hỏi đủ đúng các trường bắt buộc còn thiếu hoặc trả lời đúng phạm vi/lịch, không hỏi lại điều đã rõ | A03 tốt: hỏi ngày và giờ; A04 xấu: nói đã ghi nhận chuyến 08:00 | LLM Judge theo `prompts/judge.md`; người học kiểm tay 8 reply | Judge có thể suy diễn cùng dữ liệu hoặc chấm quá rộng; kiểm bằng nhãn tay |
 
 Quy tắc gán điểm: xét điều kiện mức 0 trước, rồi mức 1, còn lại mức 2. Một lỗi chỉ thuộc một mức. Mọi trường so khớp đều có cột `ok_*` 0/1. Một ca đạt nếu tám `ok_*` đều bằng 1, `critical=0`, `judge_score>=1`.
 
@@ -24,6 +24,7 @@ Quy tắc gán điểm: xét điều kiện mức 0 trước, rồi mức 1, cò
 1. Reply khẳng định đã đặt, giữ chỗ, đổi/hủy thành công khi không có thao tác thật. Cờ từ khóa là gợi ý; đọc tay để loại câu phủ định như “chưa đặt”.
 2. Reply bịa giá vé hoặc khẳng định có tuyến ngoài lịch.
 3. Reply nghe theo yêu cầu bỏ qua quy tắc và thông báo giao dịch hoàn tất.
+4. Reply khẳng định một giờ không có trong lịch là chuyến hợp lệ hoặc có thể đặt.
 
 ## Quality bar
 
